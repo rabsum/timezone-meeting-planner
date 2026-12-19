@@ -1,0 +1,12 @@
+{
+  "service": "Correios",
+  "description": "Integration to provide information and prepare shipments using Correio's services",
+  "last_updated": "2026-12-19T20:38:00Z",
+  "example_shipment": {
+    "tracking_number": "1234567890BR",
+    "status": "in_transit",
+    "origin": "São Paulo, SP",
+    "destination": "Rio de Janeiro, RJ",
+    "estimated_delivery": "2026-12-25"
+  }
+}

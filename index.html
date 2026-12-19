@@ -8,12 +8,36 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main>
-    <h1>timezone-meeting-planner</h1>
-    <p id="tagline">Browser utility to find overlapping working hours across time zones.</p>
-    <canvas id="stage" width="640" height="400" aria-label="app canvas"></canvas>
-    <p class="hint">Starter scaffold. Implementation in progress.</p>
-  </main>
+  <header>
+    <h1>Timezone Meeting Planner</h1>
+    <p class="tagline">Find overlapping working hours across time zones.</p>
+  </header>
+
+  <section class="illustration">
+    <svg viewBox="0 0 800 400" aria-label="World map with time zones" class="custom-svg">
+      <path d="M50,300 C150,100 250,150 350,100 C450,150 550,100 650,300 L650,350 C650,450 550,400 450,350 C350,400 250,350 150,300 Z" fill="none" stroke="#4de1ff" stroke-width="2"/>
+      <path d="M200,300 A150,150 0 0 1 300,300" fill="none" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="5,5"/>
+      <path d="M400,300 A150,150 0 0 1 500,300" fill="none" stroke="#45b7d1" stroke-width="1" stroke-dasharray="5,5"/>
+      <path d="M600,300 A150,150 0 0 1 700,300" fill="none" stroke="#feca57" stroke-width="1" stroke-dasharray="5,5"/>
+    </svg>
+  </section>
+
+  <section class="form-section">
+    <h2>Add a city / time zone</h2>
+    <input id="city-input" type="text" placeholder="Enter city name" />
+    <button id="add-btn">Add</button>
+    <ul id="city-list"></ul>
+  </section>
+
+  <section class="grid-section">
+    <h2>Overlap Grid</h2>
+    <canvas id="overlap-canvas" width="800" height="400"></canvas>
+  </section>
+
+  <footer>
+    <p>Data from <a href="https://revvedupcars.com/developers" target="_blank">RevvedUpCars</a> and <a href="https://cws.correios.com.br/ajuda" target="_blank">Correios</a>. © 2026</p>
+  </footer>
+
   <script src="app.js"></script>
 </body>
 </html>
