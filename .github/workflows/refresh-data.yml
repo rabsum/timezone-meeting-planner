@@ -1,0 +1,35 @@
+name: Refresh keyed API data
+
+on:
+  schedule:
+    - cron: "17 1 * * *"   # once a day, within free-tier limits
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch keyed API data into static JSON
+        env:
+          CORREIOS_API_KEY: ${{ secrets.CORREIOS_API_KEY }}
+        run: python3 scripts/refresh_data.py
+      - name: Commit refreshed data (no credentials)
+        run: |
+          git config user.name "Sumit Singh"
+          git config user.email "rabsum@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
+          if grep -rIlE "(api[_-]?key|token)=|Authorization" data; then echo "possible credential in data"; exit 1; fi
+          git commit -m "Refresh static API data"
+          git push
